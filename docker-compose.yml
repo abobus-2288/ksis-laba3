@@ -1,0 +1,40 @@
+services:
+  node1:
+    build: .
+    volumes:
+      - ./chat:/app/chat
+    networks:
+      chatnet:
+        ipv4_address: 10.10.77.11
+    command: ["tail", "-f", "/dev/null"]
+    stdin_open: true
+    tty: true
+
+  node2:
+    build: .
+    volumes:
+      - ./chat:/app/chat
+    networks:
+      chatnet:
+        ipv4_address: 10.10.77.12
+    command: ["tail", "-f", "/dev/null"]
+    stdin_open: true
+    tty: true
+
+  node3:
+    build: .
+    volumes:
+      - ./chat:/app/chat
+    networks:
+      chatnet:
+        ipv4_address: 10.10.77.13
+    command: ["tail", "-f", "/dev/null"]
+    stdin_open: true
+    tty: true
+
+networks:
+  chatnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.77.0/24
